@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ARIRANG</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            background: linear-gradient(135deg, black, #2b0000);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            overflow: hidden;
+            color: #800020;
+        }
+
+        /* Elegant frame */
+        body::before {
+            content: "";
+            position: absolute;
+            width: 94%;
+            height: 90%;
+            border: 6px double black;
+            border-radius: 40px;
+            box-shadow: 0 0 25px black inset;
+        }
+
+        h1 {
+            font-weight: bold;
+            font-style: italic;
+            font-size: 2.5rem;
+            z-index: 2;
+        }
+
+        h2 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2rem;
+            margin-top: 10px;
+            z-index: 2;
+        }
+
+        /* Proper button style */
+        .heart-button {
+            margin-top: 40px;
+            padding: 15px 30px;
+            background: linear-gradient(145deg, #8b0000, #b30000);
+            border: none;
+            border-radius: 50px;
+            color: white;
+            font-weight: bold;
+            font-size: 18px;
+            cursor: pointer;
+            box-shadow: 0 0 15px rgba(139,0,0,0.7);
+            transition: 0.3s ease;
+            z-index: 2;
+        }
+
+        .heart-button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 25px red;
+        }
+
+        #bangtan {
+            display: none;
+            font-family: "Times New Roman", Times, serif;
+            font-weight: bold;
+            font-size: 3rem;
+            margin-top: 40px;
+            color: #8b0000;
+            letter-spacing: 3px;
+            z-index: 2;
+        }
+
+        /* Flowing hearts */
+        .flow-heart {
+            position: absolute;
+            font-size: 25px;
+            animation: flow 6s linear infinite;
+        }
+
+        @keyframes flow {
+            from { transform: translateX(-10vw); opacity: 1; }
+            to { transform: translateX(110vw); opacity: 0; }
+        }
+
+        /* Confetti */
+        .confetti {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background: red;
+            animation: fall 3s linear forwards;
+        }
+
+        @keyframes fall {
+            from { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+            to { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+        }
+
+    </style>
+</head>
+<body>
+
+    <h1>MY LOVE SONG IS ARIRANG 💜</h1>
+    <h2>What is your love song?</h2>
+
+    <button class="heart-button" onclick="showBangtan()">❤️ TAP HERE ❤️</button>
+
+    <div id="bangtan">BANGTAN IS BACK</div>
+
+    <script>
+        function showBangtan() {
+            document.getElementById("bangtan").style.display = "block";
+
+            // Confetti explosion
+            for (let i = 0; i < 80; i++) {
+                let confetti = document.createElement("div");
+                confetti.classList.add("confetti");
+                confetti.style.left = Math.random() * 100 + "vw";
+                confetti.style.background = Math.random() > 0.5 ? "red" : "black";
+                confetti.style.animationDuration = (Math.random() * 2 + 2) + "s";
+                document.body.appendChild(confetti);
+
+                setTimeout(() => {
+                    confetti.remove();
+                }, 3000);
+            }
+        }
+
+        // Flowing hearts
+        setInterval(() => {
+            let heart = document.createElement("div");
+            heart.classList.add("flow-heart");
+            heart.innerHTML = Math.random() > 0.5 ? "❤️" : "🖤";
+            heart.style.top = Math.random() * 100 + "vh";
+            heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 6000);
+        }, 800);
+    </script>
+
+</body>
+</html>
